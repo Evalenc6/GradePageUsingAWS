@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Grade Submissions</title>
+    </head>
+
+
+    <body>
+        <h1>View Grades</h1>
+        
+        <h2>Hello, submit your scores for this class here</h1>
+
+        <form class="gradeForm" action="" type="submit" value="Submit" id="gradeForm" >
+            <div class="gradeInputs">
+                <label for="ksuid">KSU ID: </label>
+                <input type="text" name="ksuid" id="ksuid" maxlength="9" pattern="\d{9}" title="KSU ID must be exactly 9 digits" required/>
+                <label for="grade">Grade: </label>
+                <input type="number" name="grade" id="grade" min="0" max="100" title="Grade Must be Between 0-100" required/>
+                <input type="submit" value="Submit Grade" />
+            </div>
+        </form>
+    </body>
+
+    <script>
+        var form = document.getElementById('gradeForm')
+
+        form.addEventListener('submit',function(event){
+            event.preventDefault()
+
+            var ksuid = document.getElementById('ksuid')
+
+            console.log(ksuid.value)
+            
+            var grade = document.getElementById('grade')
+            console.log(grade.value)
+            grade.value = ""
+        })
+    </script>
+</html>
